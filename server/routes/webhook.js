@@ -92,7 +92,21 @@ function runDeploy() {
 // GitHub webhook receiver
 router.post('/github', (req, res) => {
   if (!verifySignature(req)) {
+    console.warn('[webhook] 401 Unauthorized', {
+      event: req.headers['x-github-event'] || null,
+      contentType: req.headers['content-type'] || null,
+      hasHubSig: Boolean(req.headers['x-hub-signature-256']),
+      hasRawBody: Boolean(req.rawBody),
+      hasCustomSecret: Boolean(process.env.DEPLOY_SECRET),
+    });
     return res.status(401).json({ error: 'Neplatný bezpečnostní token (Unauthorized).' });
+  }
+
+  let payload = req.body || {};
+  if (typeof payload.payload === 'string') {
+    try {
+      payload = JSON.parse(payload.payload);
+    } catch (_) {}
   }
 
   const event = req.headers['x-github-event'];
@@ -100,16 +114,16 @@ router.post('/github', (req, res) => {
     return res.json({
       success: true,
       message: 'Webhook pong! Připojení k auto-deploy funguje.',
-      zen: req.body?.zen,
+      zen: payload?.zen,
     });
   }
 
   // If GitHub push event, check branch
   const expectedRef = `refs/heads/${DEPLOY_BRANCH}`;
-  if (req.body && req.body.ref && req.body.ref !== expectedRef) {
+  if (payload && payload.ref && payload.ref !== expectedRef) {
     return res.json({
       success: true,
-      message: `Ignoruji push do větve ${req.body.ref} (nasazuje se pouze ${DEPLOY_BRANCH}).`,
+      message: `Ignoruji push do větve ${payload.ref} (nasazuje se pouze ${DEPLOY_BRANCH}).`,
     });
   }
 

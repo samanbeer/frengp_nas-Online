@@ -75,16 +75,18 @@ app.use(
   })
 );
 
+const captureRawBody = (req, _res, buf) => {
+  req.rawBody = buf;
+};
+
 app.use(cookieParser());
 app.use(
   express.json({
     limit: '10mb',
-    verify: (req, _res, buf) => {
-      req.rawBody = buf;
-    },
+    verify: captureRawBody,
   })
 );
-app.use(express.urlencoded({ extended: true, limit: '10mb' }));
+app.use(express.urlencoded({ extended: true, limit: '10mb', verify: captureRawBody }));
 
 // General API rate limiting
 app.use('/api', apiLimiter);
