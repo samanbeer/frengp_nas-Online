@@ -104,14 +104,14 @@
 
 @keyframes festiveTwinkle {
   0%, 100% {
-    opacity: 0.95;
+    opacity: 1;
     transform: scale(1);
-    filter: brightness(1.05);
+    filter: brightness(1.15);
   }
   50% {
-    opacity: 0.42;
-    transform: scale(0.92);
-    filter: brightness(0.75);
+    opacity: 0.28;
+    transform: scale(0.9);
+    filter: brightness(0.7);
   }
 }
 
@@ -119,13 +119,6 @@
   animation-name: festiveTwinkle;
   animation-timing-function: ease-in-out;
   animation-iteration-count: infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .festive-bulb {
-    animation: none !important;
-    opacity: 0.85;
-  }
 }
 
 

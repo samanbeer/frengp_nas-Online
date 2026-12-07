@@ -1,11 +1,11 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import Snowfall from 'react-snowfall';
 
 const BULB_PALETTE = [
-  { color: '#fbbf24', glow: 'rgba(251, 191, 36, 0.65)' }, // warm gold
-  { color: '#f87171', glow: 'rgba(248, 113, 113, 0.6)' }, // soft ruby
-  { color: '#34d399', glow: 'rgba(52, 211, 153, 0.55)' }, // pine emerald
-  { color: '#7dd3fc', glow: 'rgba(125, 211, 252, 0.6)' }, // frost ice
+  { color: '#fbbf24', glow: 'rgba(251, 191, 36, 0.7)' }, // warm gold
+  { color: '#f87171', glow: 'rgba(248, 113, 113, 0.65)' }, // soft ruby
+  { color: '#34d399', glow: 'rgba(52, 211, 153, 0.6)' }, // pine emerald
+  { color: '#7dd3fc', glow: 'rgba(125, 211, 252, 0.65)' }, // frost ice
 ];
 
 const BULB_SLOTS = Array.from({ length: 24 }, (_, idx) => {
@@ -14,34 +14,16 @@ const BULB_SLOTS = Array.from({ length: 24 }, (_, idx) => {
     id: idx,
     color: palette.color,
     glow: palette.glow,
-    delay: `${((idx * 0.43) % 3.2).toFixed(2)}s`,
-    duration: `${(3.1 + (idx % 4) * 0.45).toFixed(2)}s`,
+    delay: `${((idx * 0.37) % 2.6).toFixed(2)}s`,
+    duration: `${(2.2 + (idx % 4) * 0.4).toFixed(2)}s`,
     mobileHidden: idx % 2 === 1,
   };
 });
 
-function usePrefersReducedMotion() {
-  const [reduced, setReduced] = useState(false);
-
-  useEffect(() => {
-    if (typeof window === 'undefined' || !window.matchMedia) return;
-    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
-    setReduced(media.matches);
-
-    const onChange = (e) => setReduced(e.matches);
-    media.addEventListener('change', onChange);
-    return () => media.removeEventListener('change', onChange);
-  }, []);
-
-  return reduced;
-}
-
 /**
- * Full-viewport subtle winter glow and gentle snowfall overlay.
+ * Full-viewport subtle winter glow and falling snow overlay.
  */
 export function FestiveEffects({ enabled = true }) {
-  const prefersReducedMotion = usePrefersReducedMotion();
-
   if (!enabled) return null;
 
   return (
@@ -49,26 +31,23 @@ export function FestiveEffects({ enabled = true }) {
       {/* Subtle winter night ambient glow at top of viewport */}
       <div className="fixed inset-x-0 top-0 h-52 z-10 pointer-events-none festive-ambient-glow" />
 
-      {/* Falling snow overlay */}
-      {!prefersReducedMotion && (
-        <Snowfall
-          snowflakeCount={240}
-          color="#e4e4e7"
-          radius={[1.0, 3.2]}
-          speed={[0.5, 1.6]}
-          wind={[-0.4, 0.7]}
-          opacity={[0.35, 0.8]}
-          style={{
-            position: 'fixed',
-            width: '100vw',
-            height: '100vh',
-            top: 0,
-            left: 0,
-            zIndex: 40,
-            pointerEvents: 'none',
-          }}
-        />
-      )}
+      {/* Falling snow overlay (always active when enabled; toggleable via UI button) */}
+      <Snowfall
+        snowflakeCount={240}
+        color="rgba(228, 228, 231, 0.78)"
+        radius={[1.0, 3.2]}
+        speed={[0.5, 1.6]}
+        wind={[0, 0.7]}
+        style={{
+          position: 'fixed',
+          width: '100vw',
+          height: '100vh',
+          top: 0,
+          left: 0,
+          zIndex: 40,
+          pointerEvents: 'none',
+        }}
+      />
     </div>
   );
 }
@@ -82,7 +61,7 @@ export function ChristmasLights({ enabled = true, className = '' }) {
   return (
     <div
       aria-hidden="true"
-      className={`pointer-events-none select-none w-full overflow-hidden ${className}`}
+      className={`pointer-events-none select-none w-full overflow-x-clip pb-2.5 ${className}`}
     >
       <div className="max-w-7xl mx-auto px-2 sm:px-6 flex items-start justify-between">
         {BULB_SLOTS.map((bulb) => (
