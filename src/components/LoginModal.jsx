@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
-import { Server, Lock, User, ArrowRight, Loader2, Shield, Info, Mail, Snowflake } from 'lucide-react';
+import { Server, Lock, User, ArrowRight, Loader2, Shield, Info, Mail, Snowflake, AlertTriangle } from 'lucide-react';
 import { COMMIT_ID } from '../utils/formatters';
 import { ChristmasLights, SantaHatAccent } from './FestiveEffects';
 
@@ -12,8 +12,14 @@ export default function LoginModal({ festiveEnabled = true, onToggleFestive }) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
+  const isPaused = Boolean(serverConfig?.loginPaused);
+  const pauseMessage =
+    serverConfig?.loginPauseMessage ||
+    'Školní NAS dočasně zablokovala IP adresu našeho serveru. Už to řešíme se správcem sítě — chvíli prosím počkejte.';
+
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (isPaused) return;
     if (!password) {
       setError('Zadejte heslo.');
       return;
@@ -54,6 +60,28 @@ export default function LoginModal({ festiveEnabled = true, onToggleFestive }) {
       )}
 
       <div className="w-full max-w-sm relative z-20">
+        {/* Prominent pause / IP block banner */}
+        {isPaused && (
+          <div
+            role="status"
+            className="mb-3.5 rounded-xl p-4 bg-amber-950/75 border border-amber-500/60 text-amber-100 shadow-xl backdrop-blur-sm"
+          >
+            <div className="flex items-start gap-3">
+              <div className="w-8 h-8 rounded-lg bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-300 flex-shrink-0 mt-0.5">
+                <AlertTriangle className="w-4 h-4" />
+              </div>
+              <div className="flex-1">
+                <div className="text-xs font-semibold text-amber-200 tracking-tight">
+                  Přihlašování je dočasně pozastaveno
+                </div>
+                <p className="text-[11px] leading-relaxed text-amber-100/90 mt-1">
+                  {pauseMessage}
+                </p>
+              </div>
+            </div>
+          </div>
+        )}
+
         {/* Main Card */}
         <div className="enterprise-card rounded-xl p-6 shadow-xl border border-zinc-800 bg-zinc-900/80 backdrop-blur-sm">
           {/* Header */}
@@ -113,8 +141,9 @@ export default function LoginModal({ festiveEnabled = true, onToggleFestive }) {
                   onChange={(e) => setUsername(e.target.value)}
                   placeholder="Uživatelské jméno"
                   autoComplete="username"
-                  autoFocus
-                  className="w-full pl-8 pr-3 py-2 bg-zinc-950 border border-zinc-800 rounded-lg text-zinc-200 text-xs placeholder-zinc-500 focus:outline-none focus:border-zinc-600 focus:ring-1 focus:ring-zinc-600 transition-colors"
+                  autoFocus={!isPaused}
+                  disabled={loading || isPaused}
+                  className="w-full pl-8 pr-3 py-2 bg-zinc-950 border border-zinc-800 rounded-lg text-zinc-200 text-xs placeholder-zinc-500 focus:outline-none focus:border-zinc-600 focus:ring-1 focus:ring-zinc-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                 />
               </div>
             </div>
@@ -134,12 +163,14 @@ export default function LoginModal({ festiveEnabled = true, onToggleFestive }) {
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Heslo"
                   autoComplete="current-password"
-                  className="w-full pl-8 pr-8 py-2 bg-zinc-950 border border-zinc-800 rounded-lg text-zinc-200 text-xs placeholder-zinc-500 focus:outline-none focus:border-zinc-600 focus:ring-1 focus:ring-zinc-600 transition-colors"
+                  disabled={loading || isPaused}
+                  className="w-full pl-8 pr-8 py-2 bg-zinc-950 border border-zinc-800 rounded-lg text-zinc-200 text-xs placeholder-zinc-500 focus:outline-none focus:border-zinc-600 focus:ring-1 focus:ring-zinc-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                 />
                 <button
                   type="button"
+                  disabled={isPaused}
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute inset-y-0 right-0 pr-2.5 flex items-center text-zinc-500 hover:text-zinc-300 transition-colors text-[11px]"
+                  className="absolute inset-y-0 right-0 pr-2.5 flex items-center text-zinc-500 hover:text-zinc-300 disabled:opacity-40 disabled:pointer-events-none transition-colors text-[11px]"
                 >
                   {showPassword ? 'Skrýt' : 'Zobrazit'}
                 </button>
@@ -149,10 +180,15 @@ export default function LoginModal({ festiveEnabled = true, onToggleFestive }) {
             {/* Submit Button */}
             <button
               type="submit"
-              disabled={loading}
-              className="w-full mt-2 py-2 px-3 bg-zinc-100 hover:bg-white disabled:opacity-50 text-zinc-950 font-medium text-xs rounded-lg flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-sm"
+              disabled={loading || isPaused}
+              className="w-full mt-2 py-2 px-3 bg-zinc-100 hover:bg-white disabled:opacity-50 disabled:cursor-not-allowed text-zinc-950 font-medium text-xs rounded-lg flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-sm"
             >
-              {loading ? (
+              {isPaused ? (
+                <>
+                  <Lock className="w-3.5 h-3.5" />
+                  <span>Přihlašování dočasně pozastaveno</span>
+                </>
+              ) : loading ? (
                 <>
                   <Loader2 className="w-3.5 h-3.5 animate-spin" />
                   <span>Ověřuji spojení...</span>

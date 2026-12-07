@@ -22,6 +22,11 @@ module.exports = {
   SESSION_TTL_MS: (parseInt(process.env.SESSION_TTL_HOURS, 10) || 24) * 60 * 60 * 1000,
   NODE_ENV: process.env.NODE_ENV || 'development',
   IS_PRODUCTION: isProduction,
+  LOGIN_PAUSED:
+    process.env.LOGIN_PAUSED !== undefined ? process.env.LOGIN_PAUSED === 'true' : true,
+  LOGIN_PAUSE_MESSAGE:
+    process.env.LOGIN_PAUSE_MESSAGE ||
+    'Školní NAS dočasně zablokovala IP adresu našeho serveru. Už to řešíme se správcem sítě (včetně navýšení počtu spojení) — chvíli prosím počkejte.',
   ALLOWED_ORIGINS: process.env.ALLOWED_ORIGINS
     ? process.env.ALLOWED_ORIGINS.split(',').map((o) => o.trim()).filter(Boolean)
     : [],

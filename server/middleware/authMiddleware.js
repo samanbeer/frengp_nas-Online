@@ -1,6 +1,14 @@
 const { getSession } = require('../auth');
+const config = require('../config');
 
 function authMiddleware(req, res, next) {
+  if (config.LOGIN_PAUSED) {
+    return res.status(503).json({
+      error: config.LOGIN_PAUSE_MESSAGE,
+      code: 'LOGIN_PAUSED',
+    });
+  }
+
   let token = req.cookies && req.cookies.nas_session;
 
   if (!token && req.headers.authorization) {

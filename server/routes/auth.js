@@ -8,18 +8,28 @@ const { loginLimiter } = require('../middleware/rateLimiter');
 const priorityStore = require('../priorityStore');
 const queueManager = require('../queueManager');
 
-// Public config: host & port only (no credentials leaked)
+// Public config: host, port & temporary maintenance/pause state (no credentials leaked)
 router.get('/config', (req, res) => {
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
   res.json({
     host: config.FTPS_HOST,
     port: config.FTPS_PORT,
     hasDefaultUser: Boolean(config.FTPS_USER),
+    loginPaused: Boolean(config.LOGIN_PAUSED),
+    loginPauseMessage: config.LOGIN_PAUSED ? config.LOGIN_PAUSE_MESSAGE : null,
   });
 });
 
 // Login endpoint
 router.post('/login', loginLimiter, async (req, res) => {
   try {
+    if (config.LOGIN_PAUSED) {
+      return res.status(503).json({
+        error: config.LOGIN_PAUSE_MESSAGE,
+        code: 'LOGIN_PAUSED',
+      });
+    }
+
     const { password, username } = req.body;
     const user = (username && username.trim()) || config.FTPS_USER;
 

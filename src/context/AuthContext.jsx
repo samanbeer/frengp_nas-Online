@@ -9,19 +9,30 @@ export function AuthProvider({ children }) {
     host: 'nas.frengp.cz',
     port: 21,
     hasDefaultUser: false,
+    loginPaused: true,
+    loginPauseMessage:
+      'Školní NAS dočasně zablokovala IP adresu našeho serveru. Už to řešíme se správcem sítě (včetně navýšení počtu spojení) — chvíli prosím počkejte.',
   });
 
   // Fetch server public config and check auth state on load
   useEffect(() => {
     async function init() {
+      let paused = false;
       try {
         const configRes = await fetch('/api/auth/config', { cache: 'no-store' });
         if (configRes.ok) {
           const configData = await configRes.json();
-          setServerConfig(configData);
+          paused = Boolean(configData.loginPaused);
+          setServerConfig((prev) => ({ ...prev, ...configData }));
         }
       } catch (err) {
         console.warn('Could not fetch server config:', err);
+      }
+
+      if (paused) {
+        setUser(null);
+        setLoading(false);
+        return;
       }
 
       try {
