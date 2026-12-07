@@ -26,7 +26,7 @@ module.exports = {
     process.env.LOGIN_PAUSED !== undefined ? process.env.LOGIN_PAUSED === 'true' : true,
   LOGIN_PAUSE_MESSAGE:
     process.env.LOGIN_PAUSE_MESSAGE ||
-    'Školní NAS dočasně zablokovala IP adresu našeho serveru. Už to řešíme se správcem sítě (včetně navýšení počtu spojení) — chvíli prosím počkejte.',
+    'Server byl zabanovanej ze strany školy. Tudíž se server nedokáže dostat na NASku. Do týdne by to ale zas mělo jít a bude to zas i o něco rychlejší',
   ALLOWED_ORIGINS: process.env.ALLOWED_ORIGINS
     ? process.env.ALLOWED_ORIGINS.split(',').map((o) => o.trim()).filter(Boolean)
     : [],
