@@ -52,12 +52,12 @@ export function FestiveEffects({ enabled = true }) {
       {/* Falling snow overlay */}
       {!prefersReducedMotion && (
         <Snowfall
-          snowflakeCount={140}
+          snowflakeCount={240}
           color="#e4e4e7"
-          radius={[0.9, 2.8]}
-          speed={[0.45, 1.4]}
-          wind={[-0.35, 0.6]}
-          opacity={[0.3, 0.72]}
+          radius={[1.0, 3.2]}
+          speed={[0.5, 1.6]}
+          wind={[-0.4, 0.7]}
+          opacity={[0.35, 0.8]}
           style={{
             position: 'fixed',
             width: '100vw',
