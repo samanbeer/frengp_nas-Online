@@ -18,6 +18,7 @@ module.exports = {
   FTPS_BROWSE_IDLE_MS: parseInt(process.env.FTPS_BROWSE_IDLE_MS, 10) || 20000,
   PRIORITY_MAX_PER_WEEK: parseInt(process.env.PRIORITY_MAX_PER_WEEK, 10) || 3,
   SESSION_SECRET: process.env.SESSION_SECRET || 'nas-super-secret-key-change-in-production',
+  DEPLOY_SECRET: process.env.DEPLOY_SECRET || process.env.SESSION_SECRET || 'nas-super-secret-key-change-in-production',
   SESSION_TTL_MS: (parseInt(process.env.SESSION_TTL_HOURS, 10) || 24) * 60 * 60 * 1000,
   NODE_ENV: process.env.NODE_ENV || 'development',
   IS_PRODUCTION: isProduction,

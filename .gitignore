@@ -19,6 +19,7 @@ yarn-error.log*
 
 # Persistent runtime data (kept across auto-deploys)
 server/data/
+.deploy.lock
 
 # System files
 .DS_Store

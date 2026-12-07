@@ -11,7 +11,7 @@ echo "==> Stahuji aktualizace z GitHubu (origin/$BRANCH)..."
 git pull --ff-only origin "$BRANCH"
 
 echo "==> Instaluji zavislosti (npm install)..."
-npm install
+npm install --include=dev
 
 echo "==> Sestavuji produkcni frontend (npm run build)..."
 npm run build
