@@ -94,5 +94,39 @@
   animation: flameFlicker 1.1s ease-in-out infinite;
 }
 
+/* Subtle festive winter lights & ambient glow */
+.festive-ambient-glow {
+  background:
+    radial-gradient(60% 100% at 20% 0%, rgba(56, 189, 248, 0.055), transparent 70%),
+    radial-gradient(60% 100% at 80% 0%, rgba(16, 185, 129, 0.045), transparent 70%),
+    radial-gradient(45% 80% at 50% 0%, rgba(251, 191, 36, 0.03), transparent 75%);
+}
+
+@keyframes festiveTwinkle {
+  0%, 100% {
+    opacity: 0.95;
+    transform: scale(1);
+    filter: brightness(1.05);
+  }
+  50% {
+    opacity: 0.42;
+    transform: scale(0.92);
+    filter: brightness(0.75);
+  }
+}
+
+.festive-bulb {
+  animation-name: festiveTwinkle;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .festive-bulb {
+    animation: none !important;
+    opacity: 0.85;
+  }
+}
+
 
 

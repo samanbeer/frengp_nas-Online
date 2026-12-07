@@ -1,6 +1,7 @@
 import React from 'react';
 import { useAuth } from '../context/AuthContext';
-import { Server, LogOut, RefreshCw, Shield, Lock } from 'lucide-react';
+import { Server, LogOut, RefreshCw, Lock, Snowflake } from 'lucide-react';
+import { ChristmasLights, SantaHatAccent } from './FestiveEffects';
 
 export default function Navbar({
   onRefresh,
@@ -8,6 +9,8 @@ export default function Navbar({
   connectionTtl,
   isReconnecting,
   isDownloadImmune = false,
+  festiveEnabled = true,
+  onToggleFestive,
 }) {
   const { user, logout, serverConfig } = useAuth();
 
@@ -16,8 +19,12 @@ export default function Navbar({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
         {/* Left: Brand & Badges */}
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-lg bg-zinc-900 border border-zinc-700/80 flex items-center justify-center text-zinc-200">
+          <div className="relative w-8 h-8 rounded-lg bg-zinc-900 border border-zinc-700/80 flex items-center justify-center text-zinc-200">
             <Server className="w-4 h-4" />
+            <SantaHatAccent
+              enabled={festiveEnabled}
+              className="w-5 h-5 absolute -top-2 -right-2 rotate-12 drop-shadow-sm"
+            />
           </div>
           <div className="flex items-center gap-2">
             <span className="font-semibold text-sm tracking-tight text-zinc-100">NAS Storage</span>
@@ -79,6 +86,23 @@ export default function Navbar({
             </div>
           )}
 
+          {/* Festive snow & lights toggle */}
+          {onToggleFestive && (
+            <button
+              type="button"
+              onClick={onToggleFestive}
+              aria-pressed={festiveEnabled}
+              title={festiveEnabled ? 'Vypnout vánoční efekty' : 'Zapnout vánoční efekty'}
+              className={`p-1.5 rounded-lg border transition-colors cursor-pointer ${
+                festiveEnabled
+                  ? 'text-sky-300 bg-sky-950/30 border-sky-800/60 hover:bg-sky-950/50'
+                  : 'text-zinc-500 hover:text-zinc-300 hover:bg-zinc-800 border-zinc-800'
+              }`}
+            >
+              <Snowflake className="w-3.5 h-3.5" />
+            </button>
+          )}
+
           {/* Refresh button */}
           <button
             onClick={onRefresh}
@@ -105,6 +129,12 @@ export default function Navbar({
           </button>
         </div>
       </div>
+
+      {/* Delicate holiday string lights hanging along the bottom edge */}
+      <ChristmasLights
+        enabled={festiveEnabled}
+        className="absolute left-0 right-0 top-full -mt-[1px]"
+      />
     </header>
   );
 }

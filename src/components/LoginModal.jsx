@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
-import { Server, Lock, User, ArrowRight, Loader2, Shield, Info, Mail } from 'lucide-react';
+import { Server, Lock, User, ArrowRight, Loader2, Shield, Info, Mail, Snowflake } from 'lucide-react';
 import { COMMIT_ID } from '../utils/formatters';
+import { ChristmasLights, SantaHatAccent } from './FestiveEffects';
 
-export default function LoginModal() {
+export default function LoginModal({ festiveEnabled = true, onToggleFestive }) {
   const { login, serverConfig } = useAuth();
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
@@ -32,14 +33,38 @@ export default function LoginModal() {
 
   return (
     <div className="min-h-screen w-full flex items-center justify-center p-4 bg-zinc-950 relative">
-      <div className="w-full max-w-sm">
+      {/* Subtle top Christmas lights */}
+      <ChristmasLights enabled={festiveEnabled} className="fixed top-0 left-0 right-0 z-30" />
+
+      {/* Discreet festive effects toggle */}
+      {onToggleFestive && (
+        <button
+          type="button"
+          onClick={onToggleFestive}
+          aria-pressed={festiveEnabled}
+          title={festiveEnabled ? 'Vypnout vánoční efekty' : 'Zapnout vánoční efekty'}
+          className={`fixed top-5 right-4 z-30 p-1.5 rounded-lg border transition-colors cursor-pointer ${
+            festiveEnabled
+              ? 'text-sky-300 bg-sky-950/30 border-sky-800/60 hover:bg-sky-950/50'
+              : 'text-zinc-500 hover:text-zinc-300 hover:bg-zinc-900 border-zinc-800'
+          }`}
+        >
+          <Snowflake className="w-3.5 h-3.5" />
+        </button>
+      )}
+
+      <div className="w-full max-w-sm relative z-20">
         {/* Main Card */}
-        <div className="enterprise-card rounded-xl p-6 shadow-xl border border-zinc-800 bg-zinc-900/80">
+        <div className="enterprise-card rounded-xl p-6 shadow-xl border border-zinc-800 bg-zinc-900/80 backdrop-blur-sm">
           {/* Header */}
           <div className="mb-5">
             <div className="flex items-center justify-between mb-4">
-              <div className="w-9 h-9 rounded-lg bg-zinc-800 border border-zinc-700 flex items-center justify-center text-zinc-200">
+              <div className="relative w-9 h-9 rounded-lg bg-zinc-800 border border-zinc-700 flex items-center justify-center text-zinc-200">
                 <Server className="w-4 h-4" />
+                <SantaHatAccent
+                  enabled={festiveEnabled}
+                  className="w-5 h-5 absolute -top-2 -right-2 rotate-12 drop-shadow-sm"
+                />
               </div>
               <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-zinc-800/80 border border-zinc-700/60 text-[11px] text-zinc-400 font-mono">
                 <Shield className="w-3 h-3 text-emerald-400" />

@@ -15,6 +15,7 @@ import TextViewerModal from './components/Modals/TextViewerModal';
 import UpdateAnnouncementModal from './components/Modals/UpdateAnnouncementModal';
 import ZipDownloadToast from './components/ZipDownloadToast';
 import QueueWidget from './components/QueueWidget';
+import { FestiveEffects } from './components/FestiveEffects';
 import { useDownloadManager } from './utils/useDownloadManager';
 import { getFileCategory, formatBytes, COMMIT_ID } from './utils/formatters';
 import { Loader2, FolderOpen, AlertCircle, Mail } from 'lucide-react';
@@ -22,6 +23,7 @@ import { Loader2, FolderOpen, AlertCircle, Mail } from 'lucide-react';
 // Fast client-side cache for instant directory transitions
 const clientDirCache = new Map(); // path -> { items, currentPath, timestamp }
 const inflightPrefetches = new Map(); // path -> Promise
+const FESTIVE_STORAGE_KEY = 'nas_festive_mode_enabled';
 
 export default function App() {
   const { user, loading: authLoading } = useAuth();
@@ -47,6 +49,25 @@ export default function App() {
   const [videoPreview, setVideoPreview] = useState(null);
   const [pdfPreview, setPdfPreview] = useState(null);
   const [textViewerFile, setTextViewerFile] = useState(null);
+
+  // Subtle winter / Christmas effects toggle (persisted)
+  const [festiveEnabled, setFestiveEnabled] = useState(() => {
+    try {
+      return localStorage.getItem(FESTIVE_STORAGE_KEY) !== 'false';
+    } catch (_) {
+      return true;
+    }
+  });
+
+  const toggleFestive = useCallback(() => {
+    setFestiveEnabled((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem(FESTIVE_STORAGE_KEY, String(next));
+      } catch (_) {}
+      return next;
+    });
+  }, []);
 
   // In-browser Download Manager (files & folders with queue + speed tracking)
   const {
@@ -267,11 +288,18 @@ export default function App() {
   }
 
   if (!user) {
-    return <LoginModal />;
+    return (
+      <>
+        <FestiveEffects enabled={festiveEnabled} />
+        <LoginModal festiveEnabled={festiveEnabled} onToggleFestive={toggleFestive} />
+      </>
+    );
   }
 
   return (
-    <div className="min-h-screen bg-zinc-950 flex flex-col text-zinc-100">
+    <div className="min-h-screen bg-zinc-950 flex flex-col text-zinc-100 relative">
+      <FestiveEffects enabled={festiveEnabled} />
+
       {/* Top Navigation */}
       <Navbar
         onRefresh={() => loadFiles(currentPath, true)}
@@ -279,6 +307,8 @@ export default function App() {
         connectionTtl={connectionTtl}
         isReconnecting={isReconnecting}
         isDownloadImmune={isDownloadImmune}
+        festiveEnabled={festiveEnabled}
+        onToggleFestive={toggleFestive}
       />
 
       {/* Main Content Area */}
