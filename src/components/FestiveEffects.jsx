@@ -49,15 +49,15 @@ export function FestiveEffects({ enabled = true }) {
       {/* Subtle winter night ambient glow at top of viewport */}
       <div className="fixed inset-x-0 top-0 h-52 z-10 pointer-events-none festive-ambient-glow" />
 
-      {/* Gentle falling snow overlay */}
+      {/* Falling snow overlay */}
       {!prefersReducedMotion && (
         <Snowfall
-          snowflakeCount={55}
+          snowflakeCount={140}
           color="#e4e4e7"
-          radius={[0.8, 2.3]}
-          speed={[0.35, 1.15]}
-          wind={[-0.25, 0.45]}
-          opacity={[0.25, 0.65]}
+          radius={[0.9, 2.8]}
+          speed={[0.45, 1.4]}
+          wind={[-0.35, 0.6]}
+          opacity={[0.3, 0.72]}
           style={{
             position: 'fixed',
             width: '100vw',
