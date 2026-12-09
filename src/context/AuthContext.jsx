@@ -11,7 +11,7 @@ export function AuthProvider({ children }) {
     hasDefaultUser: false,
     loginPaused: true,
     loginPauseMessage:
-    'Server byl zabanovanej ze strany školy. Tudíž se server nedokáže dostat na NASku. Do týdne by to ale zas mělo jít a bude to zas i o něco rychlejší.',
+    'Server byl zabanovanej ze strany školy. Tudíž se server nedokáže dostat na NASku. Do týdne by to ale zas mělo jít a možná to bude zas i o něco rychlejší.',
   });
 
   // Fetch server public config and check auth state on load

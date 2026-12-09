@@ -26,7 +26,7 @@ module.exports = {
     process.env.LOGIN_PAUSED !== undefined ? process.env.LOGIN_PAUSED === 'true' : true,
   LOGIN_PAUSE_MESSAGE:
     process.env.LOGIN_PAUSE_MESSAGE ||
-    'Server byl zabanovanej ze strany školy. Tudíž se server nedokáže dostat na NASku. Do týdne by to ale zas mělo jít a bude to zas i o něco rychlejší',
+    'Server byl zabanovanej ze strany školy. Tudíž se server nedokáže dostat na NASku. Do týdne by to ale zas mělo jít a možná to bude zas i o něco rychlejší',
   ALLOWED_ORIGINS: process.env.ALLOWED_ORIGINS
     ? process.env.ALLOWED_ORIGINS.split(',').map((o) => o.trim()).filter(Boolean)
     : [],
