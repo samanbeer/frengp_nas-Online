@@ -422,7 +422,7 @@ export default function App() {
               rel="noopener noreferrer"
               className="hover:text-zinc-400 transition-colors"
             >
-              Status
+              <b>Status Page</b>
             </a>
             <span className="text-zinc-700">•</span>
             <span>FTPS TLS 1.3 • {user?.username}@{user?.host}</span>
