@@ -416,6 +416,15 @@ export default function App() {
             {stats.files > 0 && <span className="hidden sm:inline"> ({formatBytes(stats.totalSize)})</span>}
           </div>
           <div className="flex items-center gap-2 text-zinc-600">
+            <a
+              href="https://termix.samot.dev/plugin-api/uptime/status/salat"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-zinc-400 transition-colors"
+            >
+              Status
+            </a>
+            <span className="text-zinc-700">•</span>
             <span>FTPS TLS 1.3 • {user?.username}@{user?.host}</span>
             {COMMIT_ID && (
               <>
